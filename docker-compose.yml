@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  fileserver:
+    build: .
+    image: docker-fileserver:latest
+    container_name: docker-fileserver
+    # Publish the container port to the host so the service is directly reachable
+    # at host:8085. This keeps networking simple for Docker/Podman users.
+    ports:
+      - "8085:8085"
+    volumes:
+      - ./files:/app:ro
+    restart: unless-stopped
